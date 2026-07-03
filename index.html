@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLEU4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>BLEU4</h1>
+
+<div class="box">
+<input id="gradeNom" placeholder="Grade NOM">
+<select id="role">
+<option value="membre">MEMBRE</option>
+<option value="commandement">COMMANDEMENT</option>
+</select>
+
+<div id="pwdBox" style="display:none;">
+<input id="pwd" type="password" placeholder="Mot de passe">
+</div>
+
+<button onclick="connect()">Entrer</button>
+</div>
+
+<script>
+document.getElementById("role").addEventListener("change", e=>{
+document.getElementById("pwdBox").style.display = e.target.value==="commandement"?"block":"none";
+});
+
+function connect(){
+const gradeNom=document.getElementById("gradeNom").value.trim();
+const role=document.getElementById("role").value;
+if(!gradeNom) return alert("vide");
+
+if(role==="commandement"){
+if(document.getElementById("pwd").value!=="BLEU4ADMIN"){
+return alert("mdp faux");
+}
+}
+
+const parts=gradeNom.split(" ");
+const user={
+grade:parts[0],
+nom:parts.slice(1).join(" "),
+login:gradeNom.toUpperCase(),
+role
+};
+
+localStorage.setItem("BLEU4_USER",JSON.stringify(user));
+location="app.html";
+}
+</script>
+
+</body>
+</html>

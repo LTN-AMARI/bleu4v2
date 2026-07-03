@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLEU4 APP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+<span id="userLabel"></span>
+<button onclick="logout()">⎋</button>
+</div>
+
+<h2>Calendrier</h2>
+
+<div id="calendar"></div>
+
+<div id="create" class="card hidden">
+<h3>Mission</h3>
+<input id="title" placeholder="Titre">
+<input id="start" type="date">
+<input id="end" type="date">
+<input id="concerned" placeholder="tous ou logins">
+<button onclick="createMission()">Créer</button>
+</div>
+
+<div id="activities"></div>
+
+<div class="bottom-nav">
+<button onclick="render()">📅</button>
+<button onclick="toggleCreate()">➕</button>
+</div>
+
+<script type="module" src="data.js"></script>
+<script defer src="calendar.js"></script>
+
+</body>
+</html>
